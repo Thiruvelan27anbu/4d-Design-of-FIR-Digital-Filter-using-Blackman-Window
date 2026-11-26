@@ -7,9 +7,29 @@
 PC installed with SCILAB. 
 
 # PROGRAM: 
+clc; clear; close;
 
+N = 21;
+wc = %pi / 2;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = wc / %pi; else hd(n+1) = sin(wc * (n - alpha)) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 0.42 - 0.5 * cos((2 * %pi * n) / (N - 1)) + 0.08 * cos((4 * %pi * n) / (N - 1)); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 
 # OUTPUT: 
+<img width="1917" height="892" alt="image" src="https://github.com/user-attachments/assets/877103d1-e77c-4c50-824a-71d4046d565e" />
 
 
 # RESULT: 
@@ -22,10 +42,30 @@ Thus design of low pass FIR digital filter using-Blackman-Window waveforms were 
 PC installed with SCILAB. 
 
 # PROGRAM: 
+clc; clear; close;
 
+N = 21;
+wc = %pi / 2;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = 1 - (wc / %pi); else hd(n+1) = -sin(wc * (n - alpha)) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 0.42 - 0.5 * cos((2 * %pi * n) / (N - 1)) + 0.08 * cos((4 * %pi * n) / (N - 1)); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 
 # OUTPUT: 
 
+<img width="1917" height="893" alt="image" src="https://github.com/user-attachments/assets/36e4aa3e-585d-454c-9e04-36700e6b617b" />
 
 # RESULT: 
 Thus design of HIGH pass FIR digital filter using-Blackman-Window waveforms were plotted and output was verified.
@@ -36,9 +76,30 @@ Thus design of HIGH pass FIR digital filter using-Blackman-Window waveforms were
 PC installed with SCILAB. 
 
 # PROGRAM: 
+clc; clear; close;
 
+N = 21;
+wc1 = %pi / 4;
+wc2 = 3 * %pi / 4;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = (wc2 - wc1) / %pi; else hd(n+1) = (sin(wc2 * (n - alpha)) - sin(wc1 * (n - alpha))) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 0.42 - 0.5 * cos((2 * %pi * n) / (N - 1)) + 0.08 * cos((4 * %pi * n) / (N - 1)); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 
 # OUTPUT: 
+<img width="1917" height="896" alt="image" src="https://github.com/user-attachments/assets/3dd8e786-768f-4048-a8b2-ebb8f93820c8" />
 
 
 # RESULT: 
@@ -50,9 +111,35 @@ Thus design of BAND pass FIR digital filter using-Blackman-Window waveforms were
 PC installed with SCILAB. 
 
 # PROGRAM: 
+clc; clear; close;
 
+N = 21;
+wc1 = %pi / 4;
+wc2 = 3 * %pi / 4;
+alpha = (N - 1) / 2;
+
+hd = zeros(1, N); for n = 0 : N-1 if n == alpha then hd(n+1) = 1 - ((wc2 - wc1) / %pi); else hd(n+1) = (sin(wc1 * (n - alpha)) - sin(wc2 * (n - alpha))) / (%pi * (n - alpha)); end end
+
+w = zeros(1, N); for n = 0 : N-1 w(n+1) = 0.42 - 0.5 * cos((2 * %pi * n) / (N - 1)) + 0.08 * cos((4 * %pi * n) / (N - 1)); end
+
+h = hd .* w;
+
+[H, w_freq] = frmag(h, 256);
+
+figure; subplot(2, 1, 1); plot2d3(0:N-1, h);
+plot(0:N-1, h, 'ro');
+xtitle('Impulse Response', 'n', 'h(n)'); xgrid(1);
+
+subplot(2, 1, 2); H_dB = 20 * log10(H);
+plot(w_freq, H_dB); xtitle('Magnitude Response', 'Normalized Frequency', 'Magnitude (dB)'); xgrid(1);
 
 # OUTPUT: 
+
+<img width="1917" height="896" alt="image" src="https://github.com/user-attachments/assets/45cc93b1-fc19-4b1b-8361-708717835f66" />
+
+
+# RESULT
+Thus design of BAND STOP FIR digital filter using-Blackman-Window waveforms were plotted and output was verified.
 
 
 # RESULT: 
